@@ -45,7 +45,7 @@ class KiCadPCB:
         self.fields = sorted(list(unique_fields))
         print(f"Found fields: {self.fields}")
     
-    def export_position_csv(self, custom_fields, dnpChecked, xLeftChecked, yUpChecked, gridChecked, drillChecked, column_order=None):
+    def export_position_csv(self, custom_fields, dnpChecked, excludeChecked, xLeftChecked, yUpChecked, gridChecked, drillChecked, column_order=None):
         """
         Export data to a CSV file with all configurations from the GUI.
         :param column_order: List of indices representing the column order arranged by the user on the UI.
@@ -104,9 +104,11 @@ class KiCadPCB:
                 for footprint in self.footprints:
                     # Check DNP (Do Not Populate) attribute
                     is_dnp = getattr(footprint.attributes, 'do_not_populate', False)
-                    
-                    # If the user selects "Remove Components with DNP", skip this row entirely
                     if dnpChecked and is_dnp:
+                        continue
+
+                    is_excluded = getattr(footprint.attributes, 'exclude_from_position_files', False)
+                    if excludeChecked and is_excluded:
                         continue
 
                     # Calculate coordinates
@@ -275,7 +277,7 @@ class KiCadPCB:
         except Exception as e:
             return False, str(e)
 
-    def get_preview_data(self, custom_fields, dnpChecked, xLeftChecked, yUpChecked, gridChecked, drillChecked):
+    def get_preview_data(self, custom_fields, dnpChecked, excludeChecked, xLeftChecked, yUpChecked, gridChecked, drillChecked):
         """Generate preview data identical to the exported CSV file."""
         # 1. Setup dynamic Headers
         headers = [
@@ -305,7 +307,16 @@ class KiCadPCB:
             offset = self.board.get_origin(BoardOriginType.BOT_DRILL)
             
         # 3. Generate data for each row
-        for i, footprint in enumerate(self.footprints, start=1):
+        counter = 1
+        for footprint in self.footprints:
+            is_dnp = getattr(footprint.attributes, 'do_not_populate', False)
+            if dnpChecked and is_dnp:
+                continue
+                
+            is_excluded = getattr(footprint.attributes, 'exclude_from_position_files', False)
+            if excludeChecked and is_excluded:
+                continue
+
             delta_x = footprint.position.x - offset.x
             delta_y = footprint.position.y - offset.y
 
@@ -322,12 +333,11 @@ class KiCadPCB:
             smd = "Yes" if footprint.attributes.mounting_style == FootprintMountingStyle.FMS_SMD else "No"
             layer = "Top" if footprint.layer == BoardLayer.BL_F_Cu else "Bottom"
             
-            # Create row according to default header order
-            row = [i, reference, value, fp_name, layer, angle, mmX, mmY, milX, milY, smd]
+            # Create row according to default header order (dùng counter thay cho i)
+            row = [counter, reference, value, fp_name, layer, angle, mmX, mmY, milX, milY, smd]
             
             # Add DNP column if not hidden
             if not skip_dnp_column:
-                is_dnp = getattr(footprint.attributes, 'do_not_populate', False)
                 dnp_val = "Yes" if is_dnp else ""
                 row.append(dnp_val)
 
@@ -341,6 +351,8 @@ class KiCadPCB:
                 row.append(current_fp_fields.get(custom_field_name, ""))
 
             preview_rows.append(row)
+            
+            counter += 1
 
         # Return both Header list and Data
         return headers, preview_rows

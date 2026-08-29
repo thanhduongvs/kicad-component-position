@@ -49,6 +49,8 @@ class MainWindow(QMainWindow):
         
         # Connect Radio Buttons
         self.tablemodel.dataChanged.connect(self.refresh_preview)
+        self.ui.checkDNP.toggled.connect(self.refresh_preview)
+        self.ui.checkExclude.toggled.connect(self.refresh_preview)
         self.ui.radioGridOrigin.toggled.connect(self.on_origin_changed)
         self.ui.radioDrillOrigin.toggled.connect(self.on_origin_changed)
         self.ui.radioPageOrigin.toggled.connect(self.on_origin_changed)
@@ -82,6 +84,7 @@ class MainWindow(QMainWindow):
         headers, data = self.pcb.get_preview_data(
             self.tablemodel.get_data_checked(),
             self.ui.checkDNP.isChecked(),
+            self.ui.checkExclude.isChecked(),
             self.ui.radioIncreasesLeft.isChecked(),
             self.ui.radioIncreasesUp.isChecked(),
             self.ui.radioGridOrigin.isChecked(),
@@ -110,6 +113,7 @@ class MainWindow(QMainWindow):
         status, message = self.pcb.export_position_csv(
             self.tablemodel.get_data_checked(),
             self.ui.checkDNP.isChecked(),
+            self.ui.checkExclude.isChecked(),
             self.ui.radioIncreasesLeft.isChecked(),
             self.ui.radioIncreasesUp.isChecked(),
             self.ui.radioGridOrigin.isChecked(),

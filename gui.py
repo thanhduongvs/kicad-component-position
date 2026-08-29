@@ -24,7 +24,7 @@ class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(425, 755)
+        MainWindow.resize(433, 755)
         icon = QIcon()
         icon.addFile(u"icon.png", QSize(), QIcon.Mode.Normal, QIcon.State.Off)
         MainWindow.setWindowIcon(icon)
@@ -35,48 +35,6 @@ class Ui_MainWindow(object):
         self.gridLayout_8 = QGridLayout()
         self.gridLayout_8.setObjectName(u"gridLayout_8")
         self.gridLayout_8.setSizeConstraint(QLayout.SizeConstraint.SetMinimumSize)
-        self.groupBoxYAxis = QGroupBox(self.centralwidget)
-        self.groupBoxYAxis.setObjectName(u"groupBoxYAxis")
-        self.gridLayout_3 = QGridLayout(self.groupBoxYAxis)
-        self.gridLayout_3.setObjectName(u"gridLayout_3")
-        self.radioIncreasesUp = QRadioButton(self.groupBoxYAxis)
-        self.radioIncreasesUp.setObjectName(u"radioIncreasesUp")
-        self.radioIncreasesUp.setChecked(True)
-
-        self.gridLayout_3.addWidget(self.radioIncreasesUp, 0, 0, 1, 1)
-
-        self.radioIncreasesDown = QRadioButton(self.groupBoxYAxis)
-        self.radioIncreasesDown.setObjectName(u"radioIncreasesDown")
-
-        self.gridLayout_3.addWidget(self.radioIncreasesDown, 0, 1, 1, 1)
-
-
-        self.gridLayout_8.addWidget(self.groupBoxYAxis, 2, 0, 1, 1)
-
-        self.groupBoxCustom = QGroupBox(self.centralwidget)
-        self.groupBoxCustom.setObjectName(u"groupBoxCustom")
-        self.gridLayout_5 = QGridLayout(self.groupBoxCustom)
-        self.gridLayout_5.setObjectName(u"gridLayout_5")
-        self.tableView = QTableView(self.groupBoxCustom)
-        self.tableView.setObjectName(u"tableView")
-
-        self.gridLayout_5.addWidget(self.tableView, 0, 0, 1, 1)
-
-
-        self.gridLayout_8.addWidget(self.groupBoxCustom, 4, 0, 1, 1)
-
-        self.groupBoxDNP = QGroupBox(self.centralwidget)
-        self.groupBoxDNP.setObjectName(u"groupBoxDNP")
-        self.gridLayout_4 = QGridLayout(self.groupBoxDNP)
-        self.gridLayout_4.setObjectName(u"gridLayout_4")
-        self.checkDNP = QCheckBox(self.groupBoxDNP)
-        self.checkDNP.setObjectName(u"checkDNP")
-
-        self.gridLayout_4.addWidget(self.checkDNP, 0, 0, 1, 1)
-
-
-        self.gridLayout_8.addWidget(self.groupBoxDNP, 3, 0, 1, 1)
-
         self.gridLayout_6 = QGridLayout()
         self.gridLayout_6.setObjectName(u"gridLayout_6")
         self.buttonBOM = QPushButton(self.centralwidget)
@@ -100,7 +58,67 @@ class Ui_MainWindow(object):
         self.gridLayout_6.addWidget(self.buttonFolder, 0, 2, 1, 1)
 
 
-        self.gridLayout_8.addLayout(self.gridLayout_6, 6, 0, 1, 1)
+        self.gridLayout_8.addLayout(self.gridLayout_6, 7, 0, 1, 1)
+
+        self.groupBoxCustom = QGroupBox(self.centralwidget)
+        self.groupBoxCustom.setObjectName(u"groupBoxCustom")
+        self.gridLayout_5 = QGridLayout(self.groupBoxCustom)
+        self.gridLayout_5.setObjectName(u"gridLayout_5")
+        self.tableView = QTableView(self.groupBoxCustom)
+        self.tableView.setObjectName(u"tableView")
+
+        self.gridLayout_5.addWidget(self.tableView, 0, 0, 1, 1)
+
+
+        self.gridLayout_8.addWidget(self.groupBoxCustom, 5, 0, 1, 1)
+
+        self.groupBoxXAxis = QGroupBox(self.centralwidget)
+        self.groupBoxXAxis.setObjectName(u"groupBoxXAxis")
+        self.gridLayout_2 = QGridLayout(self.groupBoxXAxis)
+        self.gridLayout_2.setObjectName(u"gridLayout_2")
+        self.radioIncreasesRight = QRadioButton(self.groupBoxXAxis)
+        self.radioIncreasesRight.setObjectName(u"radioIncreasesRight")
+        self.radioIncreasesRight.setChecked(True)
+
+        self.gridLayout_2.addWidget(self.radioIncreasesRight, 0, 0, 1, 1)
+
+        self.radioIncreasesLeft = QRadioButton(self.groupBoxXAxis)
+        self.radioIncreasesLeft.setObjectName(u"radioIncreasesLeft")
+
+        self.gridLayout_2.addWidget(self.radioIncreasesLeft, 0, 1, 1, 1)
+
+
+        self.gridLayout_8.addWidget(self.groupBoxXAxis, 1, 0, 1, 1)
+
+        self.groupBoxDNP = QGroupBox(self.centralwidget)
+        self.groupBoxDNP.setObjectName(u"groupBoxDNP")
+        self.gridLayout_4 = QGridLayout(self.groupBoxDNP)
+        self.gridLayout_4.setObjectName(u"gridLayout_4")
+        self.checkDNP = QCheckBox(self.groupBoxDNP)
+        self.checkDNP.setObjectName(u"checkDNP")
+
+        self.gridLayout_4.addWidget(self.checkDNP, 0, 0, 1, 1)
+
+
+        self.gridLayout_8.addWidget(self.groupBoxDNP, 3, 0, 1, 1)
+
+        self.groupBoxYAxis = QGroupBox(self.centralwidget)
+        self.groupBoxYAxis.setObjectName(u"groupBoxYAxis")
+        self.gridLayout_3 = QGridLayout(self.groupBoxYAxis)
+        self.gridLayout_3.setObjectName(u"gridLayout_3")
+        self.radioIncreasesUp = QRadioButton(self.groupBoxYAxis)
+        self.radioIncreasesUp.setObjectName(u"radioIncreasesUp")
+        self.radioIncreasesUp.setChecked(True)
+
+        self.gridLayout_3.addWidget(self.radioIncreasesUp, 0, 0, 1, 1)
+
+        self.radioIncreasesDown = QRadioButton(self.groupBoxYAxis)
+        self.radioIncreasesDown.setObjectName(u"radioIncreasesDown")
+
+        self.gridLayout_3.addWidget(self.radioIncreasesDown, 0, 1, 1, 1)
+
+
+        self.gridLayout_8.addWidget(self.groupBoxYAxis, 2, 0, 1, 1)
 
         self.groupBoxOrigin = QGroupBox(self.centralwidget)
         self.groupBoxOrigin.setObjectName(u"groupBoxOrigin")
@@ -131,28 +149,22 @@ class Ui_MainWindow(object):
 
         self.gridLayout_8.addWidget(self.groupBoxOrigin, 0, 0, 1, 1)
 
-        self.groupBoxXAxis = QGroupBox(self.centralwidget)
-        self.groupBoxXAxis.setObjectName(u"groupBoxXAxis")
-        self.gridLayout_2 = QGridLayout(self.groupBoxXAxis)
-        self.gridLayout_2.setObjectName(u"gridLayout_2")
-        self.radioIncreasesRight = QRadioButton(self.groupBoxXAxis)
-        self.radioIncreasesRight.setObjectName(u"radioIncreasesRight")
-        self.radioIncreasesRight.setChecked(True)
-
-        self.gridLayout_2.addWidget(self.radioIncreasesRight, 0, 0, 1, 1)
-
-        self.radioIncreasesLeft = QRadioButton(self.groupBoxXAxis)
-        self.radioIncreasesLeft.setObjectName(u"radioIncreasesLeft")
-
-        self.gridLayout_2.addWidget(self.radioIncreasesLeft, 0, 1, 1, 1)
-
-
-        self.gridLayout_8.addWidget(self.groupBoxXAxis, 1, 0, 1, 1)
-
         self.tablePreview = QTableView(self.centralwidget)
         self.tablePreview.setObjectName(u"tablePreview")
 
-        self.gridLayout_8.addWidget(self.tablePreview, 5, 0, 1, 1)
+        self.gridLayout_8.addWidget(self.tablePreview, 6, 0, 1, 1)
+
+        self.groupBoxExclude = QGroupBox(self.centralwidget)
+        self.groupBoxExclude.setObjectName(u"groupBoxExclude")
+        self.gridLayout_7 = QGridLayout(self.groupBoxExclude)
+        self.gridLayout_7.setObjectName(u"gridLayout_7")
+        self.checkExclude = QCheckBox(self.groupBoxExclude)
+        self.checkExclude.setObjectName(u"checkExclude")
+
+        self.gridLayout_7.addWidget(self.checkExclude, 0, 0, 1, 1)
+
+
+        self.gridLayout_8.addWidget(self.groupBoxExclude, 4, 0, 1, 1)
 
 
         self.gridLayout_9.addLayout(self.gridLayout_8, 0, 0, 1, 1)
@@ -160,7 +172,7 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 425, 23))
+        self.menubar.setGeometry(QRect(0, 0, 433, 23))
         MainWindow.setMenuBar(self.menubar)
         self.statusbar = QStatusBar(MainWindow)
         self.statusbar.setObjectName(u"statusbar")
@@ -173,22 +185,24 @@ class Ui_MainWindow(object):
 
     def retranslateUi(self, MainWindow):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Component Position", None))
-        self.groupBoxYAxis.setTitle(QCoreApplication.translate("MainWindow", u"Y Axis:", None))
-        self.radioIncreasesUp.setText(QCoreApplication.translate("MainWindow", u"Increases up", None))
-        self.radioIncreasesDown.setText(QCoreApplication.translate("MainWindow", u"Increases down", None))
-        self.groupBoxCustom.setTitle(QCoreApplication.translate("MainWindow", u"Add custom fields:", None))
-        self.groupBoxDNP.setTitle(QCoreApplication.translate("MainWindow", u"Remove Components with DNP:", None))
-        self.checkDNP.setText(QCoreApplication.translate("MainWindow", u"Components with this field not empty will be ignored", None))
         self.buttonBOM.setText(QCoreApplication.translate("MainWindow", u"Export BOM", None))
         self.buttonClose.setText(QCoreApplication.translate("MainWindow", u"Close", None))
         self.buttonPosition.setText(QCoreApplication.translate("MainWindow", u"Export Position", None))
         self.buttonFolder.setText(QCoreApplication.translate("MainWindow", u"Open Folder", None))
+        self.groupBoxCustom.setTitle(QCoreApplication.translate("MainWindow", u"Add custom fields:", None))
+        self.groupBoxXAxis.setTitle(QCoreApplication.translate("MainWindow", u"X Axis:", None))
+        self.radioIncreasesRight.setText(QCoreApplication.translate("MainWindow", u"Increases right", None))
+        self.radioIncreasesLeft.setText(QCoreApplication.translate("MainWindow", u"Increases left", None))
+        self.groupBoxDNP.setTitle(QCoreApplication.translate("MainWindow", u"Remove Components with DNP:", None))
+        self.checkDNP.setText(QCoreApplication.translate("MainWindow", u"Components with this field not empty will be ignored", None))
+        self.groupBoxYAxis.setTitle(QCoreApplication.translate("MainWindow", u"Y Axis:", None))
+        self.radioIncreasesUp.setText(QCoreApplication.translate("MainWindow", u"Increases up", None))
+        self.radioIncreasesDown.setText(QCoreApplication.translate("MainWindow", u"Increases down", None))
         self.groupBoxOrigin.setTitle(QCoreApplication.translate("MainWindow", u"Origin:", None))
         self.radioDrillOrigin.setText(QCoreApplication.translate("MainWindow", u"Drill Origin", None))
         self.radioGridOrigin.setText(QCoreApplication.translate("MainWindow", u"Grid Origin", None))
         self.radioPageOrigin.setText(QCoreApplication.translate("MainWindow", u"Page Origin", None))
-        self.groupBoxXAxis.setTitle(QCoreApplication.translate("MainWindow", u"X Axis:", None))
-        self.radioIncreasesRight.setText(QCoreApplication.translate("MainWindow", u"Increases right", None))
-        self.radioIncreasesLeft.setText(QCoreApplication.translate("MainWindow", u"Increases left", None))
+        self.groupBoxExclude.setTitle(QCoreApplication.translate("MainWindow", u"Exclude from position files:", None))
+        self.checkExclude.setText(QCoreApplication.translate("MainWindow", u"exclude_from_position_files", None))
     # retranslateUi
 
