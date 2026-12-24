@@ -9,6 +9,7 @@ from kipy.board_types import FootprintInstance, Field
 from kipy.board_types import Field
 from kipy.geometry import Vector2
 from kipy.proto.board.board_types_pb2 import FootprintMountingStyle
+from bomsort import bom_sort_key
 
 class KiCadPCB:
     def __init__(self):
@@ -241,8 +242,8 @@ class KiCadPCB:
                 ]
 
                 item_dict = {
-                    'category': info['Category'], 
-                    'value': info['value'], 
+                    'sort_key': bom_sort_key(info['Category'], info['value'],
+                                             info['package'], sorted_refs[0]),
                     'data': row_data
                 }
 
@@ -251,8 +252,8 @@ class KiCadPCB:
                 else:
                     normal_rows.append(item_dict)
 
-            normal_rows.sort(key=lambda x: (x['category'].lower(), x['value'].lower()))
-            dnp_rows.sort(key=lambda x: (x['category'].lower(), x['value'].lower()))
+            normal_rows.sort(key=lambda x: x['sort_key'])
+            dnp_rows.sort(key=lambda x: x['sort_key'])
 
             with open(csv_filepath, 'w', encoding="utf-8", newline='') as f:
                 out = csv.writer(f, delimiter=',', quotechar='"', quoting=csv.QUOTE_ALL)

@@ -13,6 +13,8 @@
 * **🚫 Advanced DNP Handling:** * Completely remove DNP components or push them to the bottom.
     * Automatically adds a blank row separator in the BOM between populated and DNP items.
 * **🔤 Smart Sorting:** Uses **Natural Sort** for Reference Designators (`R2` before `R10`) and sorts BOM by `Category` then `Value`.
+    * Resistors, capacitors and inductors are sorted by numeric value from small to large (`4K7`, `10K`, `100K`, `1M`), then by rating (`1uF/25V` before `1uF/50V`).
+    * Rows without a `Category` go last; `R`, `C` and `L` parts are still recognized by their reference.
 * **🧹 Clean Data:** Automatically filters out simulation fields (`Sim.*`) and excludes components with Category `PCB`.
 * **📂 One-Click Folder Access:** Directly open the `assembly` output directory from the GUI after exporting.
 
